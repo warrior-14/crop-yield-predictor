@@ -1,0 +1,297 @@
+{
+  "crops": {
+    "Rice": {
+      "base_potential_t_ha": 6.4,
+      "regional_avg_t_ha": 4.1,
+      "temp_opt": 26.5,
+      "temp_tol": 6.0,
+      "rain_opt": 1350.0,
+      "rain_tol": 480.0,
+      "ph_opt": 6.0,
+      "ph_tol": 1.1,
+      "hum_opt": 78.0,
+      "n_half": 55.0,
+      "p_half": 24.0,
+      "k_half": 28.0,
+      "n_opt": 135.0,
+      "p_opt": 60.0,
+      "k_opt": 55.0,
+      "preferred_soils": {
+        "Clay": 1.05,
+        "Alluvial": 1.04,
+        "Loamy": 0.98,
+        "Black": 0.92,
+        "Sandy Loam": 0.84
+      },
+      "preferred_seasons": {
+        "Kharif": 1.05,
+        "Rabi": 0.96,
+        "Zaid": 0.86,
+        "Annual": 0.95
+      },
+      "water_sensitivity": 0.92,
+      "price_usd_per_t": 340,
+      "price_inr_per_t": 23200
+    },
+    "Wheat": {
+      "base_potential_t_ha": 5.8,
+      "regional_avg_t_ha": 3.55,
+      "temp_opt": 18.0,
+      "temp_tol": 5.5,
+      "rain_opt": 520.0,
+      "rain_tol": 230.0,
+      "ph_opt": 6.7,
+      "ph_tol": 1.0,
+      "hum_opt": 55.0,
+      "n_half": 52.0,
+      "p_half": 25.0,
+      "k_half": 24.0,
+      "n_opt": 130.0,
+      "p_opt": 60.0,
+      "k_opt": 45.0,
+      "preferred_soils": {
+        "Alluvial": 1.06,
+        "Loamy": 1.03,
+        "Clay": 0.96,
+        "Black": 0.94,
+        "Sandy Loam": 0.88
+      },
+      "preferred_seasons": {
+        "Rabi": 1.08,
+        "Kharif": 0.72,
+        "Zaid": 0.76,
+        "Annual": 0.9
+      },
+      "water_sensitivity": 0.78,
+      "price_usd_per_t": 285,
+      "price_inr_per_t": 24250
+    },
+    "Maize": {
+      "base_potential_t_ha": 8.6,
+      "regional_avg_t_ha": 5.1,
+      "temp_opt": 24.5,
+      "temp_tol": 6.5,
+      "rain_opt": 760.0,
+      "rain_tol": 290.0,
+      "ph_opt": 6.4,
+      "ph_tol": 1.0,
+      "hum_opt": 62.0,
+      "n_half": 60.0,
+      "p_half": 26.0,
+      "k_half": 26.0,
+      "n_opt": 150.0,
+      "p_opt": 65.0,
+      "k_opt": 55.0,
+      "preferred_soils": {
+        "Loamy": 1.06,
+        "Alluvial": 1.03,
+        "Sandy Loam": 0.96,
+        "Black": 0.95,
+        "Clay": 0.86
+      },
+      "preferred_seasons": {
+        "Kharif": 1.04,
+        "Rabi": 1.02,
+        "Zaid": 0.91,
+        "Annual": 0.96
+      },
+      "water_sensitivity": 0.75,
+      "price_usd_per_t": 230,
+      "price_inr_per_t": 22250
+    },
+    "Cotton": {
+      "base_potential_t_ha": 3.1,
+      "regional_avg_t_ha": 1.85,
+      "temp_opt": 28.0,
+      "temp_tol": 6.0,
+      "rain_opt": 680.0,
+      "rain_tol": 280.0,
+      "ph_opt": 7.0,
+      "ph_tol": 1.2,
+      "hum_opt": 52.0,
+      "n_half": 46.0,
+      "p_half": 20.0,
+      "k_half": 24.0,
+      "n_opt": 110.0,
+      "p_opt": 50.0,
+      "k_opt": 55.0,
+      "preferred_soils": {
+        "Black": 1.08,
+        "Alluvial": 1.0,
+        "Loamy": 0.98,
+        "Sandy Loam": 0.92,
+        "Clay": 0.88
+      },
+      "preferred_seasons": {
+        "Kharif": 1.06,
+        "Zaid": 0.86,
+        "Rabi": 0.8,
+        "Annual": 0.95
+      },
+      "water_sensitivity": 0.68,
+      "price_usd_per_t": 1520,
+      "price_inr_per_t": 71200
+    },
+    "Sugarcane": {
+      "base_potential_t_ha": 102.0,
+      "regional_avg_t_ha": 71.5,
+      "temp_opt": 28.5,
+      "temp_tol": 6.2,
+      "rain_opt": 1480.0,
+      "rain_tol": 470.0,
+      "ph_opt": 6.6,
+      "ph_tol": 1.1,
+      "hum_opt": 72.0,
+      "n_half": 75.0,
+      "p_half": 32.0,
+      "k_half": 42.0,
+      "n_opt": 220.0,
+      "p_opt": 80.0,
+      "k_opt": 110.0,
+      "preferred_soils": {
+        "Alluvial": 1.06,
+        "Loamy": 1.04,
+        "Black": 1.01,
+        "Clay": 0.93,
+        "Sandy Loam": 0.86
+      },
+      "preferred_seasons": {
+        "Annual": 1.08,
+        "Kharif": 0.96,
+        "Rabi": 0.94,
+        "Zaid": 0.88
+      },
+      "water_sensitivity": 0.9,
+      "price_usd_per_t": 44,
+      "price_inr_per_t": 3400
+    },
+    "Soybean": {
+      "base_potential_t_ha": 3.4,
+      "regional_avg_t_ha": 1.95,
+      "temp_opt": 25.0,
+      "temp_tol": 5.8,
+      "rain_opt": 780.0,
+      "rain_tol": 270.0,
+      "ph_opt": 6.3,
+      "ph_tol": 0.95,
+      "hum_opt": 65.0,
+      "n_half": 24.0,
+      "p_half": 26.0,
+      "k_half": 26.0,
+      "n_opt": 45.0,
+      "p_opt": 65.0,
+      "k_opt": 50.0,
+      "preferred_soils": {
+        "Black": 1.06,
+        "Loamy": 1.03,
+        "Alluvial": 1.0,
+        "Sandy Loam": 0.9,
+        "Clay": 0.88
+      },
+      "preferred_seasons": {
+        "Kharif": 1.06,
+        "Rabi": 0.88,
+        "Zaid": 0.86,
+        "Annual": 0.94
+      },
+      "water_sensitivity": 0.72,
+      "price_usd_per_t": 460,
+      "price_inr_per_t": 48920
+    },
+    "Potato": {
+      "base_potential_t_ha": 33.5,
+      "regional_avg_t_ha": 22.8,
+      "temp_opt": 17.5,
+      "temp_tol": 5.0,
+      "rain_opt": 580.0,
+      "rain_tol": 240.0,
+      "ph_opt": 5.6,
+      "ph_tol": 0.85,
+      "hum_opt": 68.0,
+      "n_half": 58.0,
+      "p_half": 30.0,
+      "k_half": 40.0,
+      "n_opt": 145.0,
+      "p_opt": 75.0,
+      "k_opt": 110.0,
+      "preferred_soils": {
+        "Sandy Loam": 1.07,
+        "Loamy": 1.05,
+        "Alluvial": 1.0,
+        "Black": 0.88,
+        "Clay": 0.78
+      },
+      "preferred_seasons": {
+        "Rabi": 1.07,
+        "Zaid": 0.86,
+        "Kharif": 0.8,
+        "Annual": 0.92
+      },
+      "water_sensitivity": 0.84,
+      "price_usd_per_t": 195,
+      "price_inr_per_t": 16500
+    },
+    "Groundnut": {
+      "base_potential_t_ha": 3.5,
+      "regional_avg_t_ha": 2.05,
+      "temp_opt": 27.0,
+      "temp_tol": 5.5,
+      "rain_opt": 640.0,
+      "rain_tol": 260.0,
+      "ph_opt": 6.2,
+      "ph_tol": 0.95,
+      "hum_opt": 58.0,
+      "n_half": 22.0,
+      "p_half": 24.0,
+      "k_half": 24.0,
+      "n_opt": 40.0,
+      "p_opt": 60.0,
+      "k_opt": 50.0,
+      "preferred_soils": {
+        "Sandy Loam": 1.08,
+        "Loamy": 1.03,
+        "Alluvial": 0.98,
+        "Black": 0.93,
+        "Clay": 0.76
+      },
+      "preferred_seasons": {
+        "Kharif": 1.05,
+        "Zaid": 0.98,
+        "Rabi": 0.92,
+        "Annual": 0.95
+      },
+      "water_sensitivity": 0.66,
+      "price_usd_per_t": 780,
+      "price_inr_per_t": 67830
+    }
+  },
+  "soil_types": [
+    "Alluvial",
+    "Loamy",
+    "Black",
+    "Clay",
+    "Sandy Loam"
+  ],
+  "seasons": [
+    "Kharif",
+    "Rabi",
+    "Zaid",
+    "Annual"
+  ],
+  "regions": [
+    "Indo-Gangetic Plain",
+    "Deccan Plateau",
+    "Coastal Delta",
+    "Semi-Arid West",
+    "Central Highlands",
+    "Southern Uplands"
+  ],
+  "region_modifiers": {
+    "Indo-Gangetic Plain": 1.04,
+    "Deccan Plateau": 0.98,
+    "Coastal Delta": 1.03,
+    "Semi-Arid West": 0.93,
+    "Central Highlands": 0.99,
+    "Southern Uplands": 1.01
+  }
+}

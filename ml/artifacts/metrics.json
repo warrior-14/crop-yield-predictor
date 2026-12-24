@@ -1,0 +1,1027 @@
+{
+  "dataset": {
+    "total_rows": 4400,
+    "train_rows": 3520,
+    "test_rows": 880,
+    "crops_count": 8,
+    "source_note": "Agronomically calibrated synthetic dataset (8 crops, 5 soil types, 6 regions, 4 seasons). Replace data/crop_yield_data.csv to retrain on custom field or FAO data."
+  },
+  "models": [
+    {
+      "id": "ridge",
+      "name": "Ridge Regression (Linear Baseline)",
+      "r2_tonnes": 0.7291,
+      "r2_ratio": 0.1637,
+      "rmse_t_ha": 7.214,
+      "mae_t_ha": 3.141,
+      "mape_pct": 55.01
+    },
+    {
+      "id": "rf",
+      "name": "Global Random Forest (120 trees)",
+      "r2_tonnes": 0.8779,
+      "r2_ratio": 0.6719,
+      "rmse_t_ha": 4.843,
+      "mae_t_ha": 1.977,
+      "mape_pct": 31.05
+    },
+    {
+      "id": "gbr",
+      "name": "Global Gradient Boosting (180 trees)",
+      "r2_tonnes": 0.917,
+      "r2_ratio": 0.7399,
+      "rmse_t_ha": 3.993,
+      "mae_t_ha": 1.65,
+      "mape_pct": 27.25
+    },
+    {
+      "id": "ensemble",
+      "name": "Per-Crop GBR + RF Ensemble",
+      "r2_tonnes": 0.944,
+      "r2_ratio": 0.8549,
+      "rmse_t_ha": 3.281,
+      "mae_t_ha": 1.263,
+      "mape_pct": 18.45
+    }
+  ],
+  "cv_5fold_r2_mean": 0.8213,
+  "cv_5fold_r2_std": 0.0228,
+  "feature_importance": [
+    {
+      "feature": "Temperature (\u00b0C)",
+      "importance": 48.93
+    },
+    {
+      "feature": "Nitrogen (N)",
+      "importance": 10.95
+    },
+    {
+      "feature": "Rainfall (mm)",
+      "importance": 9.94
+    },
+    {
+      "feature": "Soil pH",
+      "importance": 9.61
+    },
+    {
+      "feature": "Potassium (K)",
+      "importance": 4.91
+    },
+    {
+      "feature": "Irrigation (%)",
+      "importance": 4.63
+    },
+    {
+      "feature": "Phosphorus (P)",
+      "importance": 3.82
+    },
+    {
+      "feature": "Growing Season",
+      "importance": 2.91
+    },
+    {
+      "feature": "Soil Texture",
+      "importance": 2.09
+    },
+    {
+      "feature": "Humidity (%)",
+      "importance": 1.45
+    },
+    {
+      "feature": "Agro-Climatic Region",
+      "importance": 0.75
+    }
+  ],
+  "per_crop_metrics": [
+    {
+      "crop": "Rice",
+      "test_samples": 110,
+      "r2_ratio": 0.8483,
+      "cv_r2": 0.78,
+      "rmse_t_ha": 0.405,
+      "mae_t_ha": 0.297,
+      "mape_pct": 14.11,
+      "avg_yield_t_ha": 2.37,
+      "residual_std_ratio": 0.0627
+    },
+    {
+      "crop": "Wheat",
+      "test_samples": 110,
+      "r2_ratio": 0.8548,
+      "cv_r2": 0.8335,
+      "rmse_t_ha": 0.424,
+      "mae_t_ha": 0.315,
+      "mape_pct": 20.36,
+      "avg_yield_t_ha": 1.87,
+      "residual_std_ratio": 0.0731
+    },
+    {
+      "crop": "Maize",
+      "test_samples": 110,
+      "r2_ratio": 0.8753,
+      "cv_r2": 0.8411,
+      "rmse_t_ha": 0.588,
+      "mae_t_ha": 0.461,
+      "mape_pct": 15.26,
+      "avg_yield_t_ha": 3.48,
+      "residual_std_ratio": 0.068
+    },
+    {
+      "crop": "Cotton",
+      "test_samples": 110,
+      "r2_ratio": 0.8642,
+      "cv_r2": 0.8304,
+      "rmse_t_ha": 0.21,
+      "mae_t_ha": 0.157,
+      "mape_pct": 16.0,
+      "avg_yield_t_ha": 1.14,
+      "residual_std_ratio": 0.0678
+    },
+    {
+      "crop": "Sugarcane",
+      "test_samples": 110,
+      "r2_ratio": 0.8133,
+      "cv_r2": 0.8216,
+      "rmse_t_ha": 8.914,
+      "mae_t_ha": 6.768,
+      "mape_pct": 24.74,
+      "avg_yield_t_ha": 36.96,
+      "residual_std_ratio": 0.0855
+    },
+    {
+      "crop": "Soybean",
+      "test_samples": 110,
+      "r2_ratio": 0.8365,
+      "cv_r2": 0.8206,
+      "rmse_t_ha": 0.246,
+      "mae_t_ha": 0.186,
+      "mape_pct": 20.01,
+      "avg_yield_t_ha": 1.08,
+      "residual_std_ratio": 0.0723
+    },
+    {
+      "crop": "Potato",
+      "test_samples": 110,
+      "r2_ratio": 0.8232,
+      "cv_r2": 0.7911,
+      "rmse_t_ha": 2.414,
+      "mae_t_ha": 1.778,
+      "mape_pct": 20.18,
+      "avg_yield_t_ha": 10.25,
+      "residual_std_ratio": 0.0718
+    },
+    {
+      "crop": "Groundnut",
+      "test_samples": 110,
+      "r2_ratio": 0.8969,
+      "cv_r2": 0.8518,
+      "rmse_t_ha": 0.175,
+      "mae_t_ha": 0.14,
+      "mape_pct": 16.96,
+      "avg_yield_t_ha": 1.09,
+      "residual_std_ratio": 0.0497
+    }
+  ],
+  "actual_vs_pred_sample": [
+    {
+      "crop": "Potato",
+      "actual_ratio": 0.368,
+      "pred_ratio": 0.319,
+      "actual_t": 12.32,
+      "pred_t": 10.7
+    },
+    {
+      "crop": "Groundnut",
+      "actual_ratio": 0.237,
+      "pred_ratio": 0.322,
+      "actual_t": 0.83,
+      "pred_t": 1.13
+    },
+    {
+      "crop": "Wheat",
+      "actual_ratio": 0.117,
+      "pred_ratio": 0.114,
+      "actual_t": 0.68,
+      "pred_t": 0.66
+    },
+    {
+      "crop": "Potato",
+      "actual_ratio": 0.681,
+      "pred_ratio": 0.516,
+      "actual_t": 22.81,
+      "pred_t": 17.27
+    },
+    {
+      "crop": "Maize",
+      "actual_ratio": 0.312,
+      "pred_ratio": 0.271,
+      "actual_t": 2.68,
+      "pred_t": 2.33
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.509,
+      "pred_ratio": 0.605,
+      "actual_t": 51.96,
+      "pred_t": 61.75
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.303,
+      "pred_ratio": 0.41,
+      "actual_t": 30.88,
+      "pred_t": 41.86
+    },
+    {
+      "crop": "Soybean",
+      "actual_ratio": 0.541,
+      "pred_ratio": 0.426,
+      "actual_t": 1.84,
+      "pred_t": 1.45
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.402,
+      "pred_ratio": 0.553,
+      "actual_t": 41.03,
+      "pred_t": 56.39
+    },
+    {
+      "crop": "Rice",
+      "actual_ratio": 0.47,
+      "pred_ratio": 0.464,
+      "actual_t": 3.01,
+      "pred_t": 2.97
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.118,
+      "pred_ratio": 0.099,
+      "actual_t": 12.03,
+      "pred_t": 10.12
+    },
+    {
+      "crop": "Rice",
+      "actual_ratio": 0.327,
+      "pred_ratio": 0.331,
+      "actual_t": 2.09,
+      "pred_t": 2.12
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.445,
+      "pred_ratio": 0.524,
+      "actual_t": 45.38,
+      "pred_t": 53.43
+    },
+    {
+      "crop": "Maize",
+      "actual_ratio": 0.264,
+      "pred_ratio": 0.329,
+      "actual_t": 2.27,
+      "pred_t": 2.83
+    },
+    {
+      "crop": "Potato",
+      "actual_ratio": 0.456,
+      "pred_ratio": 0.44,
+      "actual_t": 15.29,
+      "pred_t": 14.75
+    },
+    {
+      "crop": "Maize",
+      "actual_ratio": 0.816,
+      "pred_ratio": 0.641,
+      "actual_t": 7.02,
+      "pred_t": 5.52
+    },
+    {
+      "crop": "Wheat",
+      "actual_ratio": 0.678,
+      "pred_ratio": 0.604,
+      "actual_t": 3.93,
+      "pred_t": 3.5
+    },
+    {
+      "crop": "Rice",
+      "actual_ratio": 0.492,
+      "pred_ratio": 0.555,
+      "actual_t": 3.15,
+      "pred_t": 3.55
+    },
+    {
+      "crop": "Groundnut",
+      "actual_ratio": 0.126,
+      "pred_ratio": 0.146,
+      "actual_t": 0.44,
+      "pred_t": 0.51
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.129,
+      "pred_ratio": 0.144,
+      "actual_t": 0.4,
+      "pred_t": 0.45
+    },
+    {
+      "crop": "Groundnut",
+      "actual_ratio": 0.4,
+      "pred_ratio": 0.447,
+      "actual_t": 1.4,
+      "pred_t": 1.56
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.45,
+      "pred_ratio": 0.414,
+      "actual_t": 45.88,
+      "pred_t": 42.24
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.387,
+      "pred_ratio": 0.411,
+      "actual_t": 1.2,
+      "pred_t": 1.28
+    },
+    {
+      "crop": "Soybean",
+      "actual_ratio": 0.597,
+      "pred_ratio": 0.532,
+      "actual_t": 2.03,
+      "pred_t": 1.81
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.158,
+      "pred_ratio": 0.177,
+      "actual_t": 16.12,
+      "pred_t": 18.09
+    },
+    {
+      "crop": "Potato",
+      "actual_ratio": 0.559,
+      "pred_ratio": 0.521,
+      "actual_t": 18.73,
+      "pred_t": 17.45
+    },
+    {
+      "crop": "Rice",
+      "actual_ratio": 0.472,
+      "pred_ratio": 0.432,
+      "actual_t": 3.02,
+      "pred_t": 2.76
+    },
+    {
+      "crop": "Wheat",
+      "actual_ratio": 0.129,
+      "pred_ratio": 0.161,
+      "actual_t": 0.75,
+      "pred_t": 0.93
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.329,
+      "pred_ratio": 0.374,
+      "actual_t": 1.02,
+      "pred_t": 1.16
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.49,
+      "pred_ratio": 0.541,
+      "actual_t": 49.94,
+      "pred_t": 55.19
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.326,
+      "pred_ratio": 0.368,
+      "actual_t": 1.01,
+      "pred_t": 1.14
+    },
+    {
+      "crop": "Soybean",
+      "actual_ratio": 0.115,
+      "pred_ratio": 0.154,
+      "actual_t": 0.39,
+      "pred_t": 0.52
+    },
+    {
+      "crop": "Wheat",
+      "actual_ratio": 0.467,
+      "pred_ratio": 0.48,
+      "actual_t": 2.71,
+      "pred_t": 2.78
+    },
+    {
+      "crop": "Soybean",
+      "actual_ratio": 0.118,
+      "pred_ratio": 0.098,
+      "actual_t": 0.4,
+      "pred_t": 0.33
+    },
+    {
+      "crop": "Maize",
+      "actual_ratio": 0.679,
+      "pred_ratio": 0.602,
+      "actual_t": 5.84,
+      "pred_t": 5.18
+    },
+    {
+      "crop": "Wheat",
+      "actual_ratio": 0.179,
+      "pred_ratio": 0.317,
+      "actual_t": 1.04,
+      "pred_t": 1.84
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.699,
+      "pred_ratio": 0.63,
+      "actual_t": 71.25,
+      "pred_t": 64.24
+    },
+    {
+      "crop": "Wheat",
+      "actual_ratio": 0.295,
+      "pred_ratio": 0.298,
+      "actual_t": 1.71,
+      "pred_t": 1.73
+    },
+    {
+      "crop": "Rice",
+      "actual_ratio": 0.159,
+      "pred_ratio": 0.207,
+      "actual_t": 1.02,
+      "pred_t": 1.32
+    },
+    {
+      "crop": "Rice",
+      "actual_ratio": 0.447,
+      "pred_ratio": 0.372,
+      "actual_t": 2.86,
+      "pred_t": 2.38
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.493,
+      "pred_ratio": 0.504,
+      "actual_t": 1.53,
+      "pred_t": 1.56
+    },
+    {
+      "crop": "Soybean",
+      "actual_ratio": 0.279,
+      "pred_ratio": 0.311,
+      "actual_t": 0.95,
+      "pred_t": 1.06
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.48,
+      "pred_ratio": 0.391,
+      "actual_t": 48.95,
+      "pred_t": 39.86
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.448,
+      "pred_ratio": 0.456,
+      "actual_t": 1.39,
+      "pred_t": 1.41
+    },
+    {
+      "crop": "Potato",
+      "actual_ratio": 0.123,
+      "pred_ratio": 0.175,
+      "actual_t": 4.12,
+      "pred_t": 5.87
+    },
+    {
+      "crop": "Wheat",
+      "actual_ratio": 0.267,
+      "pred_ratio": 0.291,
+      "actual_t": 1.55,
+      "pred_t": 1.69
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.561,
+      "pred_ratio": 0.541,
+      "actual_t": 1.74,
+      "pred_t": 1.68
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.21,
+      "pred_ratio": 0.226,
+      "actual_t": 0.65,
+      "pred_t": 0.7
+    },
+    {
+      "crop": "Maize",
+      "actual_ratio": 0.255,
+      "pred_ratio": 0.272,
+      "actual_t": 2.19,
+      "pred_t": 2.34
+    },
+    {
+      "crop": "Groundnut",
+      "actual_ratio": 0.471,
+      "pred_ratio": 0.45,
+      "actual_t": 1.65,
+      "pred_t": 1.57
+    },
+    {
+      "crop": "Soybean",
+      "actual_ratio": 0.224,
+      "pred_ratio": 0.242,
+      "actual_t": 0.76,
+      "pred_t": 0.82
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.439,
+      "pred_ratio": 0.473,
+      "actual_t": 1.36,
+      "pred_t": 1.47
+    },
+    {
+      "crop": "Groundnut",
+      "actual_ratio": 0.131,
+      "pred_ratio": 0.186,
+      "actual_t": 0.46,
+      "pred_t": 0.65
+    },
+    {
+      "crop": "Maize",
+      "actual_ratio": 0.623,
+      "pred_ratio": 0.525,
+      "actual_t": 5.36,
+      "pred_t": 4.51
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.126,
+      "pred_ratio": 0.113,
+      "actual_t": 0.39,
+      "pred_t": 0.35
+    },
+    {
+      "crop": "Soybean",
+      "actual_ratio": 0.229,
+      "pred_ratio": 0.202,
+      "actual_t": 0.78,
+      "pred_t": 0.69
+    },
+    {
+      "crop": "Maize",
+      "actual_ratio": 0.161,
+      "pred_ratio": 0.206,
+      "actual_t": 1.38,
+      "pred_t": 1.77
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.183,
+      "pred_ratio": 0.325,
+      "actual_t": 18.69,
+      "pred_t": 33.15
+    },
+    {
+      "crop": "Rice",
+      "actual_ratio": 0.456,
+      "pred_ratio": 0.403,
+      "actual_t": 2.92,
+      "pred_t": 2.58
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.463,
+      "pred_ratio": 0.307,
+      "actual_t": 47.27,
+      "pred_t": 31.33
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.536,
+      "pred_ratio": 0.545,
+      "actual_t": 54.65,
+      "pred_t": 55.55
+    },
+    {
+      "crop": "Soybean",
+      "actual_ratio": 0.115,
+      "pred_ratio": 0.088,
+      "actual_t": 0.39,
+      "pred_t": 0.3
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.148,
+      "pred_ratio": 0.138,
+      "actual_t": 0.46,
+      "pred_t": 0.43
+    },
+    {
+      "crop": "Rice",
+      "actual_ratio": 0.167,
+      "pred_ratio": 0.18,
+      "actual_t": 1.07,
+      "pred_t": 1.15
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.663,
+      "pred_ratio": 0.592,
+      "actual_t": 67.65,
+      "pred_t": 60.34
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.52,
+      "pred_ratio": 0.533,
+      "actual_t": 53.03,
+      "pred_t": 54.4
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.461,
+      "pred_ratio": 0.536,
+      "actual_t": 46.98,
+      "pred_t": 54.64
+    },
+    {
+      "crop": "Wheat",
+      "actual_ratio": 0.467,
+      "pred_ratio": 0.455,
+      "actual_t": 2.71,
+      "pred_t": 2.64
+    },
+    {
+      "crop": "Maize",
+      "actual_ratio": 0.315,
+      "pred_ratio": 0.382,
+      "actual_t": 2.71,
+      "pred_t": 3.29
+    },
+    {
+      "crop": "Wheat",
+      "actual_ratio": 0.574,
+      "pred_ratio": 0.464,
+      "actual_t": 3.33,
+      "pred_t": 2.69
+    },
+    {
+      "crop": "Rice",
+      "actual_ratio": 0.606,
+      "pred_ratio": 0.52,
+      "actual_t": 3.88,
+      "pred_t": 3.33
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.281,
+      "pred_ratio": 0.271,
+      "actual_t": 0.87,
+      "pred_t": 0.84
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.626,
+      "pred_ratio": 0.525,
+      "actual_t": 1.94,
+      "pred_t": 1.63
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.235,
+      "pred_ratio": 0.324,
+      "actual_t": 0.73,
+      "pred_t": 1.0
+    },
+    {
+      "crop": "Maize",
+      "actual_ratio": 0.176,
+      "pred_ratio": 0.169,
+      "actual_t": 1.51,
+      "pred_t": 1.45
+    },
+    {
+      "crop": "Potato",
+      "actual_ratio": 0.218,
+      "pred_ratio": 0.363,
+      "actual_t": 7.3,
+      "pred_t": 12.18
+    },
+    {
+      "crop": "Potato",
+      "actual_ratio": 0.304,
+      "pred_ratio": 0.365,
+      "actual_t": 10.17,
+      "pred_t": 12.22
+    },
+    {
+      "crop": "Soybean",
+      "actual_ratio": 0.329,
+      "pred_ratio": 0.369,
+      "actual_t": 1.12,
+      "pred_t": 1.26
+    },
+    {
+      "crop": "Rice",
+      "actual_ratio": 0.32,
+      "pred_ratio": 0.319,
+      "actual_t": 2.05,
+      "pred_t": 2.04
+    },
+    {
+      "crop": "Potato",
+      "actual_ratio": 0.13,
+      "pred_ratio": 0.129,
+      "actual_t": 4.35,
+      "pred_t": 4.31
+    },
+    {
+      "crop": "Soybean",
+      "actual_ratio": 0.168,
+      "pred_ratio": 0.191,
+      "actual_t": 0.57,
+      "pred_t": 0.65
+    },
+    {
+      "crop": "Soybean",
+      "actual_ratio": 0.732,
+      "pred_ratio": 0.535,
+      "actual_t": 2.49,
+      "pred_t": 1.82
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.297,
+      "pred_ratio": 0.37,
+      "actual_t": 30.28,
+      "pred_t": 37.79
+    },
+    {
+      "crop": "Potato",
+      "actual_ratio": 0.459,
+      "pred_ratio": 0.469,
+      "actual_t": 15.38,
+      "pred_t": 15.71
+    },
+    {
+      "crop": "Groundnut",
+      "actual_ratio": 0.231,
+      "pred_ratio": 0.228,
+      "actual_t": 0.81,
+      "pred_t": 0.8
+    },
+    {
+      "crop": "Wheat",
+      "actual_ratio": 0.24,
+      "pred_ratio": 0.25,
+      "actual_t": 1.39,
+      "pred_t": 1.45
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.513,
+      "pred_ratio": 0.49,
+      "actual_t": 1.59,
+      "pred_t": 1.52
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.628,
+      "pred_ratio": 0.6,
+      "actual_t": 64.04,
+      "pred_t": 61.17
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.754,
+      "pred_ratio": 0.728,
+      "actual_t": 76.87,
+      "pred_t": 74.31
+    },
+    {
+      "crop": "Potato",
+      "actual_ratio": 0.214,
+      "pred_ratio": 0.204,
+      "actual_t": 7.16,
+      "pred_t": 6.82
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.61,
+      "pred_ratio": 0.566,
+      "actual_t": 1.89,
+      "pred_t": 1.75
+    },
+    {
+      "crop": "Soybean",
+      "actual_ratio": 0.179,
+      "pred_ratio": 0.33,
+      "actual_t": 0.61,
+      "pred_t": 1.12
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.478,
+      "pred_ratio": 0.415,
+      "actual_t": 48.77,
+      "pred_t": 42.3
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.121,
+      "pred_ratio": 0.196,
+      "actual_t": 12.39,
+      "pred_t": 19.98
+    },
+    {
+      "crop": "Potato",
+      "actual_ratio": 0.119,
+      "pred_ratio": 0.125,
+      "actual_t": 3.98,
+      "pred_t": 4.18
+    },
+    {
+      "crop": "Rice",
+      "actual_ratio": 0.225,
+      "pred_ratio": 0.246,
+      "actual_t": 1.44,
+      "pred_t": 1.58
+    },
+    {
+      "crop": "Potato",
+      "actual_ratio": 0.4,
+      "pred_ratio": 0.375,
+      "actual_t": 13.4,
+      "pred_t": 12.56
+    },
+    {
+      "crop": "Potato",
+      "actual_ratio": 0.333,
+      "pred_ratio": 0.371,
+      "actual_t": 11.16,
+      "pred_t": 12.44
+    },
+    {
+      "crop": "Maize",
+      "actual_ratio": 0.762,
+      "pred_ratio": 0.726,
+      "actual_t": 6.55,
+      "pred_t": 6.25
+    },
+    {
+      "crop": "Rice",
+      "actual_ratio": 0.183,
+      "pred_ratio": 0.204,
+      "actual_t": 1.17,
+      "pred_t": 1.31
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.3,
+      "pred_ratio": 0.362,
+      "actual_t": 0.93,
+      "pred_t": 1.12
+    },
+    {
+      "crop": "Maize",
+      "actual_ratio": 0.184,
+      "pred_ratio": 0.229,
+      "actual_t": 1.58,
+      "pred_t": 1.97
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.306,
+      "pred_ratio": 0.301,
+      "actual_t": 0.95,
+      "pred_t": 0.93
+    },
+    {
+      "crop": "Rice",
+      "actual_ratio": 0.495,
+      "pred_ratio": 0.425,
+      "actual_t": 3.17,
+      "pred_t": 2.72
+    },
+    {
+      "crop": "Potato",
+      "actual_ratio": 0.605,
+      "pred_ratio": 0.43,
+      "actual_t": 20.27,
+      "pred_t": 14.4
+    },
+    {
+      "crop": "Rice",
+      "actual_ratio": 0.608,
+      "pred_ratio": 0.493,
+      "actual_t": 3.89,
+      "pred_t": 3.16
+    },
+    {
+      "crop": "Rice",
+      "actual_ratio": 0.353,
+      "pred_ratio": 0.439,
+      "actual_t": 2.26,
+      "pred_t": 2.81
+    },
+    {
+      "crop": "Groundnut",
+      "actual_ratio": 0.137,
+      "pred_ratio": 0.196,
+      "actual_t": 0.48,
+      "pred_t": 0.69
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.603,
+      "pred_ratio": 0.564,
+      "actual_t": 61.55,
+      "pred_t": 57.54
+    },
+    {
+      "crop": "Soybean",
+      "actual_ratio": 0.309,
+      "pred_ratio": 0.321,
+      "actual_t": 1.05,
+      "pred_t": 1.09
+    },
+    {
+      "crop": "Groundnut",
+      "actual_ratio": 0.249,
+      "pred_ratio": 0.274,
+      "actual_t": 0.87,
+      "pred_t": 0.96
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.155,
+      "pred_ratio": 0.161,
+      "actual_t": 15.84,
+      "pred_t": 16.43
+    },
+    {
+      "crop": "Soybean",
+      "actual_ratio": 0.503,
+      "pred_ratio": 0.422,
+      "actual_t": 1.71,
+      "pred_t": 1.43
+    },
+    {
+      "crop": "Soybean",
+      "actual_ratio": 0.6,
+      "pred_ratio": 0.461,
+      "actual_t": 2.04,
+      "pred_t": 1.57
+    },
+    {
+      "crop": "Potato",
+      "actual_ratio": 0.313,
+      "pred_ratio": 0.379,
+      "actual_t": 10.49,
+      "pred_t": 12.71
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.336,
+      "pred_ratio": 0.428,
+      "actual_t": 1.04,
+      "pred_t": 1.33
+    },
+    {
+      "crop": "Groundnut",
+      "actual_ratio": 0.449,
+      "pred_ratio": 0.411,
+      "actual_t": 1.57,
+      "pred_t": 1.44
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.303,
+      "pred_ratio": 0.243,
+      "actual_t": 0.94,
+      "pred_t": 0.75
+    },
+    {
+      "crop": "Sugarcane",
+      "actual_ratio": 0.41,
+      "pred_ratio": 0.467,
+      "actual_t": 41.79,
+      "pred_t": 47.67
+    },
+    {
+      "crop": "Cotton",
+      "actual_ratio": 0.819,
+      "pred_ratio": 0.672,
+      "actual_t": 2.54,
+      "pred_t": 2.08
+    }
+  ]
+}

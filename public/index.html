@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriYield AI — Machine Learning Crop Yield Predictor</title>
+  <meta name="description" content="Forecast crop yields across 8 major crops using per-crop Gradient Boosting and Random Forest ML models with weather, soil pH, NPK, and irrigation inputs." />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#predictor" class="brand" id="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22V8" />
+            <path d="M5 12c0-4 3-7 7-7 0 4-3 7-7 7Z" />
+            <path d="M19 10c0-4-3-7-7-7 0 4 3 7 7 7Z" />
+            <path d="M12 16c0-3 2.5-5.5 6-5.5 0 3-2.5 5.5-6 5.5Z" />
+          </svg>
+        </span>
+        <span class="brand-name">AgriYield AI</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button class="nav-tab active" data-tab="predictor" id="tab-predictor">Predictor</button>
+        <button class="nav-tab" data-tab="whatif" id="tab-whatif">What-If Lab</button>
+        <button class="nav-tab" data-tab="batch" id="tab-batch">Batch CSV</button>
+        <button class="nav-tab" data-tab="insights" id="tab-insights">Model Insights</button>
+      </nav>
+
+      <div class="model-badge mono" id="header-model-badge">
+        <span>Ensemble R²</span>
+        <strong id="header-r2">—</strong>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero" aria-label="Introduction">
+      <img src="/assets/hero.jpg" alt="Terraced emerald rice paddies and golden wheat fields at sunrise" class="hero-img" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1>Precision crop yield forecasting powered by machine learning.</h1>
+        <p>Combine crop genetics, agro-climatic weather, soil pH, and NPK inputs to estimate harvest output, spot limiting factors, and test field scenarios.</p>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-label">Crops Modeled</div>
+            <div class="hero-stat-val">8 Staples</div>
+          </div>
+          <div>
+            <div class="hero-stat-label">Test Accuracy</div>
+            <div class="hero-stat-val" id="hero-r2-tonnes">R² 0.944</div>
+          </div>
+          <div>
+            <div class="hero-stat-label">Training Records</div>
+            <div class="hero-stat-val" id="hero-rows">4,400</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- VIEW 1: PREDICTOR -->
+      <section class="view active" id="view-predictor" aria-label="Yield predictor">
+        <div class="predictor-grid">
+          <!-- Input Controls Card -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Field Parameters</h2>
+                <p class="card-subtitle">Predictions update live from the trained scikit-learn API.</p>
+              </div>
+              <div class="field" style="min-width: 170px;">
+                <select id="model-select" aria-label="ML Model">
+                  <option value="ensemble">Per-Crop Ensemble (Best)</option>
+                  <option value="gbr">Global Gradient Boosting</option>
+                  <option value="rf">Global Random Forest</option>
+                  <option value="ridge">Ridge Linear Baseline</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="crop-grid" id="crop-chips" role="group" aria-label="Select crop"></div>
+
+            <div class="form-row-3">
+              <div class="field">
+                <label for="input-region">Agro-Climatic Region</label>
+                <select id="input-region"></select>
+              </div>
+              <div class="field">
+                <label for="input-soil">Soil Texture</label>
+                <select id="input-soil"></select>
+              </div>
+              <div class="field">
+                <label for="input-season">Growing Season</label>
+                <select id="input-season"></select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="input-area">Cultivated Area (hectares)</label>
+                <input type="number" id="input-area" min="0.1" max="5000" step="0.5" value="2.5" />
+              </div>
+              <div class="field">
+                <label for="input-irrigation">Irrigation Coverage (%)</label>
+                <input type="number" id="input-irrigation" min="0" max="100" step="5" value="70" />
+              </div>
+            </div>
+
+            <div class="group-label">
+              <span>Climate &amp; Water</span>
+              <span id="opt-climate-hint" style="font-weight:500;text-transform:none;letter-spacing:0;"></span>
+            </div>
+            <div class="slider-grid">
+              <div class="slider-control">
+                <div class="slider-head"><span>Seasonal Rainfall</span><span class="slider-val" id="val-rainfall">1150 mm</span></div>
+                <input type="range" id="slide-rainfall" min="150" max="2200" step="10" value="1150" />
+              </div>
+              <div class="slider-control">
+                <div class="slider-head"><span>Avg. Temperature</span><span class="slider-val" id="val-temp">26.5 °C</span></div>
+                <input type="range" id="slide-temp" min="8" max="42" step="0.5" value="26.5" />
+              </div>
+              <div class="slider-control">
+                <div class="slider-head"><span>Relative Humidity</span><span class="slider-val" id="val-humidity">74%</span></div>
+                <input type="range" id="slide-humidity" min="20" max="96" step="1" value="74" />
+              </div>
+              <div class="slider-control">
+                <div class="slider-head"><span>Soil pH</span><span class="slider-val" id="val-ph">6.2</span></div>
+                <input type="range" id="slide-ph" min="4.2" max="8.8" step="0.1" value="6.2" />
+              </div>
+            </div>
+
+            <div class="group-label">
+              <span>Soil Nutrients (NPK)</span>
+              <span id="opt-npk-hint" style="font-weight:500;text-transform:none;letter-spacing:0;"></span>
+            </div>
+            <div class="slider-grid">
+              <div class="slider-control">
+                <div class="slider-head"><span>Nitrogen (N)</span><span class="slider-val" id="val-n">110 kg/ha</span></div>
+                <input type="range" id="slide-n" min="0" max="280" step="5" value="110" />
+              </div>
+              <div class="slider-control">
+                <div class="slider-head"><span>Phosphorus (P)</span><span class="slider-val" id="val-p">50 kg/ha</span></div>
+                <input type="range" id="slide-p" min="0" max="130" step="2" value="50" />
+              </div>
+              <div class="slider-control">
+                <div class="slider-head"><span>Potassium (K)</span><span class="slider-val" id="val-k">45 kg/ha</span></div>
+                <input type="range" id="slide-k" min="0" max="160" step="5" value="45" />
+              </div>
+              <div class="slider-control">
+                <div class="slider-head"><span>Irrigation Slider</span><span class="slider-val" id="val-irr">70%</span></div>
+                <input type="range" id="slide-irr" min="0" max="100" step="5" value="70" />
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button class="btn btn-primary" id="btn-optimal-preset">Apply Optimal Profile</button>
+              <button class="btn" id="btn-drought-preset">Simulate Drought Stress</button>
+              <button class="btn" id="btn-save-baseline">Save as Scenario A</button>
+            </div>
+          </div>
+
+          <!-- Results Stack -->
+          <div class="results-stack">
+            <div class="card yield-hero">
+              <div class="yield-top">
+                <div>
+                  <div class="card-subtitle" id="result-crop-subtitle">Predicted Rice Yield · Per-Crop Ensemble</div>
+                  <div class="yield-number">
+                    <span id="out-yield">—</span><span class="yield-unit">t/ha</span>
+                  </div>
+                </div>
+                <div class="delta-pill up" id="out-vs-avg">—</div>
+              </div>
+
+              <div class="ci-wrap">
+                <div class="ci-label-row">
+                  <span>80% Prediction Interval</span>
+                  <span class="mono" id="out-ci">—</span>
+                </div>
+                <div class="ci-track">
+                  <div class="ci-range" id="ci-range"></div>
+                  <div class="ci-avg-marker" id="ci-avg-marker" title="Regional average"></div>
+                  <div class="ci-marker" id="ci-marker"></div>
+                </div>
+              </div>
+
+              <div class="yield-metrics-row">
+                <div>
+                  <div class="ym-label">Total Harvest</div>
+                  <div class="ym-val" id="out-total-harvest">—</div>
+                </div>
+                <div>
+                  <div class="ym-label">Potential Captured</div>
+                  <div class="ym-val" id="out-potential-pct">—</div>
+                </div>
+                <div>
+                  <div class="ym-label">
+                    Est. Revenue
+                    <button type="button" class="currency-toggle" id="btn-currency">INR</button>
+                  </div>
+                  <div class="ym-val" id="out-revenue">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header" style="margin-bottom:0.9rem;">
+                <div>
+                  <h3 class="card-title">Agronomic Health Factors</h3>
+                  <p class="card-subtitle">Alignment of current field inputs with crop optima</p>
+                </div>
+              </div>
+              <div class="factor-list" id="factor-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header" style="margin-bottom:0.85rem;">
+                <div>
+                  <h3 class="card-title">ML-Ranked Improvements</h3>
+                  <p class="card-subtitle">Counterfactual single-factor gains predicted by the model</p>
+                </div>
+              </div>
+              <div class="rec-list" id="rec-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sensitivity Curve -->
+        <div class="card chart-section">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Model Response Curve</h2>
+              <p class="card-subtitle">Real yield response across a single input sweep while holding all other field conditions constant</p>
+            </div>
+            <div class="segmented" role="group" aria-label="Sensitivity parameter">
+              <button class="seg-btn active" data-sweep="rainfall_mm">Rainfall (mm)</button>
+              <button class="seg-btn" data-sweep="temperature_c">Temperature (°C)</button>
+              <button class="seg-btn" data-sweep="nitrogen_kg_ha">Nitrogen (kg/ha)</button>
+            </div>
+          </div>
+          <div id="sensitivity-chart-wrap"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: WHAT-IF LAB -->
+      <section class="view" id="view-whatif" aria-label="What-if scenario comparison">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title" style="font-size:1.5rem;">What-If Scenario Lab</h2>
+            <p class="card-subtitle">Compare your baseline field plan (Scenario A) against an intervention or climate-stress test (Scenario B).</p>
+          </div>
+          <button class="btn btn-primary" id="btn-sync-scenarios">Copy Current Predictor → Scenario A</button>
+        </div>
+
+        <div class="compare-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Scenario A (Baseline)</div>
+            <div class="kpi-val" id="sc-a-yield">—</div>
+            <div class="kpi-sub" id="sc-a-meta">—</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Scenario B (Alternative)</div>
+            <div class="kpi-val" id="sc-b-yield">—</div>
+            <div class="kpi-sub" id="sc-b-meta">—</div>
+          </div>
+          <div class="kpi-box" style="border-color: var(--primary);">
+            <div class="kpi-label">Net Yield Impact (B − A)</div>
+            <div class="kpi-val" id="sc-delta-yield">—</div>
+            <div class="kpi-sub" id="sc-delta-rev">—</div>
+          </div>
+        </div>
+
+        <div class="scenario-cols">
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:1rem;">Scenario A — Baseline Conditions</h3>
+            <div id="scenario-a-summary" class="table-wrap"></div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="margin-bottom:1rem;">
+              <h3 class="card-title">Scenario B — Adjust Variables</h3>
+              <button class="btn btn-sm" id="btn-whatif-reset">Reset to Optimal</button>
+            </div>
+            <div class="slider-grid" id="whatif-controls">
+              <div class="slider-control">
+                <div class="slider-head"><span>Rainfall Shift</span><span class="slider-val" id="wi-val-rain">0 mm</span></div>
+                <input type="range" id="wi-rain" min="-500" max="500" step="25" value="0" />
+              </div>
+              <div class="slider-control">
+                <div class="slider-head"><span>Temperature Shift</span><span class="slider-val" id="wi-val-temp">0.0 °C</span></div>
+                <input type="range" id="wi-temp" min="-6" max="6" step="0.5" value="0" />
+              </div>
+              <div class="slider-control">
+                <div class="slider-head"><span>Nitrogen (N)</span><span class="slider-val" id="wi-val-n">130 kg/ha</span></div>
+                <input type="range" id="wi-n" min="0" max="260" step="5" value="130" />
+              </div>
+              <div class="slider-control">
+                <div class="slider-head"><span>Irrigation</span><span class="slider-val" id="wi-val-irr">90%</span></div>
+                <input type="range" id="wi-irr" min="0" max="100" step="5" value="90" />
+              </div>
+              <div class="slider-control">
+                <div class="slider-head"><span>Soil pH</span><span class="slider-val" id="wi-val-ph">6.3</span></div>
+                <input type="range" id="wi-ph" min="4.4" max="8.6" step="0.1" value="6.3" />
+              </div>
+              <div class="slider-control">
+                <div class="slider-head"><span>Potassium (K)</span><span class="slider-val" id="wi-val-k">55 kg/ha</span></div>
+                <input type="range" id="wi-k" min="0" max="160" step="5" value="55" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: BATCH CSV -->
+      <section class="view" id="view-batch" aria-label="Batch CSV prediction">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Batch Field Forecast</h2>
+              <p class="card-subtitle">Upload a CSV with up to 500 field plots to generate yield, harvest, and revenue forecasts in one run.</p>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <a class="btn" href="/api/sample-csv" download="sample_fields.csv">Download Sample CSV</a>
+              <button class="btn btn-primary" id="btn-export-batch" disabled>Export Results CSV</button>
+            </div>
+          </div>
+
+          <div class="dropzone" id="csv-dropzone">
+            <input type="file" id="csv-file-input" accept=".csv" hidden />
+            <p style="margin:0 0 0.4rem;font-weight:600;">Drop a CSV file here, or click to browse</p>
+            <p style="margin:0;font-size:0.84rem;color:var(--ink-muted);">Required column: <code>crop</code> · Optional: <code>region, soil_type, season, area_ha, rainfall_mm, temperature_c, humidity_pct, soil_ph, nitrogen_kg_ha, phosphorus_kg_ha, potassium_kg_ha, irrigation_pct</code></p>
+          </div>
+
+          <div id="batch-error" style="display:none;margin-top:1rem;padding:0.75rem 1rem;border-radius:8px;background:var(--danger-soft);color:var(--danger);font-size:0.86rem;"></div>
+
+          <div id="batch-results-area" style="display:none;margin-top:1.35rem;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.8rem;">
+              <h3 class="card-title" style="font-size:1.1rem;" id="batch-summary-heading">Predicted Fields</h3>
+              <span class="mono" style="font-size:0.85rem;color:var(--primary-ink);" id="batch-total-harvest"></span>
+            </div>
+            <div class="table-wrap" id="batch-table-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: MODEL INSIGHTS -->
+      <section class="view" id="view-insights" aria-label="Model performance and explainability">
+        <div class="notice-bar">
+          <span><strong>Dataset transparency:</strong> Trained on an agronomically calibrated synthetic dataset (4,400 records across 8 crops). Replace <code>data/crop_yield_data.csv</code> and run <code>python3 ml/train.py</code> to retrain on your own farm or FAO records.</span>
+          <span class="mono" id="cv-pill">5-Fold CV R²: —</span>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Architecture Benchmark (Held-Out 20% Test Split)</h2>
+              <p class="card-subtitle">Comparing linear regression against global and per-crop tree ensembles on normalized yield ratio and tonnes/ha</p>
+            </div>
+          </div>
+          <div class="table-wrap" id="benchmark-table-wrap"></div>
+        </div>
+
+        <div class="insights-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Feature Importance</h3>
+                <p class="card-subtitle">Averaged across all 8 per-crop ensemble models</p>
+              </div>
+            </div>
+            <div class="factor-list" id="importance-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Actual vs. Predicted Yield Ratio</h3>
+                <p class="card-subtitle">80 held-out test plots against the ideal diagonal line</p>
+              </div>
+            </div>
+            <div id="scatter-chart-wrap"></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:1.5rem;">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Per-Crop Validation Breakdown</h3>
+              <p class="card-subtitle">Independent test-set accuracy and residual error for each crop specialist</p>
+            </div>
+          </div>
+          <div class="table-wrap" id="per-crop-table-wrap"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>AgriYield AI · FastAPI + scikit-learn (Gradient Boosting &amp; Random Forest)</span>
+      <span>Predictions are estimates for planning and educational exploration.</span>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

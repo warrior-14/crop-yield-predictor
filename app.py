@@ -30,6 +30,14 @@ def get_engine() -> CropYieldEngine:
     if engine is None:
         engine = CropYieldEngine()
     return engine
+apy_engine: APYYieldEngine | None = None
+
+
+def get_apy_engine() -> APYYieldEngine:
+    global apy_engine
+    if apy_engine is None:
+        apy_engine = APYYieldEngine()
+    return apy_engine
 
 class APYPredictionRequest(BaseModel):
     State: str

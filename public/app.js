@@ -235,6 +235,7 @@
     });
 
     // Presets
+    $('btn-apy-predict').addEventListener('click', runAPYPrediction);
     $('btn-optimal-preset').addEventListener('click', () => applyOptimalPreset(true));
     $('btn-drought-preset').addEventListener('click', applyDroughtPreset);
     $('btn-save-baseline').addEventListener('click', () => {
@@ -670,6 +671,39 @@
         </tbody>
       </table>`;
   }
+  async function runAPYPrediction() {
+  const result = $('apy-result');
+  result.textContent = 'Loading prediction...';
+
+  const payload = {
+    State: $('apy-state').value,
+    District: $('apy-district').value,
+    Crop_Year: Number($('apy-year').value),
+    Season: $('apy-season').value,
+    Crop: $('apy-crop').value,
+    Area: Number($('apy-area').value),
+  };
+
+  try {
+    const response = await fetch('/api/predict-apy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.detail || 'Prediction failed');
+    }
+
+    result.textContent =
+      `Predicted yield: ${Number(data.predicted_yield).toFixed(3)} ` +
+      `${data.unit} · Model: ${data.model}`;
+  } catch (error) {
+    result.textContent = `Error: ${error.message}`;
+  }
+}
 
   document.addEventListener('DOMContentLoaded', init);
 })();

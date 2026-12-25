@@ -244,6 +244,61 @@
           <div id="sensitivity-chart-wrap"></div>
         </div>
       </section>
+      <section class="view" id="view-apy" aria-label="Kaggle APY predictor">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Kaggle APY Predictor</h2>
+        <p class="card-subtitle">
+          Predict yield using the India crop production dataset.
+        </p>
+      </div>
+    </div>
+
+    <div class="form-row-3">
+      <div class="field">
+        <label for="apy-state">State</label>
+        <input id="apy-state" value="Tamil Nadu" />
+      </div>
+
+      <div class="field">
+        <label for="apy-district">District</label>
+        <input id="apy-district" value="Dharmapuri" />
+      </div>
+
+      <div class="field">
+        <label for="apy-crop">Crop</label>
+        <input id="apy-crop" value="Rice" />
+      </div>
+    </div>
+
+    <div class="form-row-3">
+      <div class="field">
+        <label for="apy-year">Crop Year</label>
+        <input id="apy-year" type="number" value="2020" />
+      </div>
+
+      <div class="field">
+        <label for="apy-season">Season</label>
+        <input id="apy-season" value="Kharif" />
+      </div>
+
+      <div class="field">
+        <label for="apy-area">Area</label>
+        <input id="apy-area" type="number" min="0.01" value="100" />
+      </div>
+    </div>
+
+    <button class="btn btn-primary" id="btn-apy-predict">
+      Predict with Kaggle Model
+    </button>
+
+    <div class="card" style="margin-top:1rem;">
+      <h3 class="card-title">APY Prediction Result</h3>
+      <p id="apy-result">Enter the field details and run the prediction.</p>
+    </div>
+  </div>
+</section>
 
       <!-- VIEW 2: WHAT-IF LAB -->
       <section class="view" id="view-whatif" aria-label="What-if scenario comparison">

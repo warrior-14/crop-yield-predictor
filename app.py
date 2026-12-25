@@ -6,6 +6,7 @@ import csv
 import io
 from pathlib import Path
 from typing import Any
+from ml.apy_predictor import APYYieldEngine
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
@@ -19,6 +20,9 @@ PUBLIC_DIR = ROOT / "public"
 
 app = FastAPI(title="AgriYield AI — Crop Yield Prediction API", version="1.0.0")
 engine: CropYieldEngine | None = None
+app = FastAPI(title="AgriYield AI — Crop Yield Prediction API", version="1.0.0")
+engine: CropYieldEngine | None = None
+apy_engine: APYYieldEngine | None = None
 
 
 def get_engine() -> CropYieldEngine:
@@ -26,6 +30,14 @@ def get_engine() -> CropYieldEngine:
     if engine is None:
         engine = CropYieldEngine()
     return engine
+
+class APYPredictionRequest(BaseModel):
+    State: str
+    District: str
+    Crop_Year: int
+    Season: str
+    Crop: str
+    Area: float = Field(gt=0)
 
 
 class PredictionRequest(BaseModel):
@@ -78,6 +90,12 @@ def predict(req: PredictionRequest) -> dict[str, Any]:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
+@app.post("/api/predict-apy")
+def predict_apy(req: APYPredictionRequest) -> dict[str, Any]:
+    try:
+        return get_apy_engine().predict(req.model_dump())
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 @app.post("/api/batch-predict")
 def batch_predict(req: BatchJsonRequest) -> dict[str, Any]:
     eng = get_engine()
